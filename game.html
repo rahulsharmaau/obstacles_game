@@ -34,12 +34,22 @@
         left: 50px;
       }
 
-      #hurdle {
+      #hurdleBottom {
         width: 40px;
         height: 40px;
         background-color: #ff5252;
         position: absolute;
         bottom: 0;
+        left: 600px;
+        animation: moveHurdle 2s linear infinite;
+      }
+
+      #hurdleTop {
+        width: 40px;
+        height: 80px;
+        background-color: #ff5252;
+        position: absolute;
+        top: 0;
         left: 600px;
         animation: moveHurdle 2s linear infinite;
       }
@@ -73,12 +83,14 @@
   <body>
     <div class="game">
       <div id="player"></div>
-      <div id="hurdle"></div>
+      <div id="hurdleBottom"></div>
+      <div id="hurdleTop"></div>
     </div>
 
     <script>
       const player = document.getElementById('player')
-      const hurdle = document.getElementById('hurdle')
+      const hurdleBottom = document.getElementById('hurdleBottom')
+      const hurdleTop = document.getElementById('hurdleTop')
 
       function jump() {
         if (!player.classList.contains('jump')) {
@@ -98,10 +110,14 @@
           window.getComputedStyle(player).getPropertyValue('bottom')
         )
         const hurdleLeft = parseInt(
-          window.getComputedStyle(hurdle).getPropertyValue('left')
+          window.getComputedStyle(hurdleBottom).getPropertyValue('left')
         )
 
-        if (hurdleLeft < 100 && hurdleLeft > 50 && playerBottom < 40) {
+        const hurdleOverlapsPlayer = hurdleLeft < 100 && hurdleLeft > 10
+        const hitBottom = playerBottom < 40
+        const hitTop = playerBottom + 50 > 170
+
+        if (hurdleOverlapsPlayer && (hitBottom || hitTop)) {
           alert('💥 Game Over! Press OK to play again.')
           location.reload()
         }
