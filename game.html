@@ -78,6 +78,15 @@
           bottom: 0;
         }
       }
+
+      #score {
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+      }
     </style>
   </head>
   <body>
@@ -85,6 +94,7 @@
       <div id="player"></div>
       <div id="hurdleBottom"></div>
       <div id="hurdleTop"></div>
+      <div id="score">Score: 0</div>
     </div>
 
     <script>
@@ -92,7 +102,11 @@
       const hurdleBottom = document.getElementById('hurdleBottom')
       const hurdleTop = document.getElementById('hurdleTop')
 
+      const scoreDisplay = document.getElementById('score')
+
       let playerLeft = 50
+      let score = 0
+      let scored = false
 
       function jump() {
         if (!player.classList.contains('jump')) {
@@ -141,6 +155,15 @@
         const topHeight = parseInt(
           window.getComputedStyle(hurdleTop).getPropertyValue('height')
         )
+
+        if (hurdleLeft + 40 < playerLeft && !scored) {
+          score++
+          scoreDisplay.textContent = 'Score: ' + score
+          scored = true
+        }
+        if (hurdleLeft > 500) {
+          scored = false
+        }
 
         const hurdleOverlapsPlayer =
           hurdleLeft < playerLeft + 50 && hurdleLeft + 40 > playerLeft
