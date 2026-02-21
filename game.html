@@ -1,0 +1,111 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to top, #a8edea, #fed6e3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      .game {
+        width: 600px;
+        height: 250px;
+        background: #fff;
+        border: 3px solid #333;
+        position: relative;
+        overflow: hidden;
+      }
+
+      #player {
+        width: 50px;
+        height: 50px;
+        background-image: url('https://cdn-icons-png.flaticon.com/512/2922/2922506.png');
+        background-size: cover;
+        position: absolute;
+        bottom: 0;
+        left: 50px;
+      }
+
+      #hurdle {
+        width: 40px;
+        height: 40px;
+        background-color: #ff5252;
+        position: absolute;
+        bottom: 0;
+        left: 600px;
+        animation: moveHurdle 2s linear infinite;
+      }
+
+      @keyframes moveHurdle {
+        0% {
+          left: 600px;
+        }
+        100% {
+          left: -40px;
+        }
+      }
+
+      .jump {
+        animation: jump 0.6s ease-out;
+      }
+
+      @keyframes jump {
+        0% {
+          bottom: 0;
+        }
+        50% {
+          bottom: 100px;
+        }
+        100% {
+          bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="game">
+      <div id="player"></div>
+      <div id="hurdle"></div>
+    </div>
+
+    <script>
+      const player = document.getElementById('player')
+      const hurdle = document.getElementById('hurdle')
+
+      function jump() {
+        if (!player.classList.contains('jump')) {
+          player.classList.add('jump')
+          setTimeout(() => {
+            player.classList.remove('jump')
+          }, 600)
+        }
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'ArrowUp') jump()
+      })
+
+      let isAlive = setInterval(() => {
+        const playerBottom = parseInt(
+          window.getComputedStyle(player).getPropertyValue('bottom')
+        )
+        const hurdleLeft = parseInt(
+          window.getComputedStyle(hurdle).getPropertyValue('left')
+        )
+
+        if (hurdleLeft < 100 && hurdleLeft > 50 && playerBottom < 40) {
+          alert('💥 Game Over! Press OK to play again.')
+          location.reload()
+        }
+      }, 10)
+    </script>
+  </body>
+</html>
